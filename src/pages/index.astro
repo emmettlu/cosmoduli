@@ -1,17 +1,777 @@
 ---
+import "../styles/global.css";
 
+const features = [
+    {
+        eyebrow: "Local-first Core",
+        title: "知识, 工具, 记忆都在本地",
+        description:
+            "把文档, 任务, 代码与智能体上下文沉淀到你的设备中, 默认私有, 可控同步, 离线也能继续探索。",
+        accent: "from-cyan-300/35 to-violet-400/20",
+    },
+    {
+        eyebrow: "Agent Workspace",
+        title: "多智能体并行推进复杂目标",
+        description:
+            "将研究, 编码, 复盘, 自动化拆成可调度的智能体任务, 在同一个工作流中汇聚证据与产出。",
+        accent: "from-fuchsia-300/35 to-sky-400/20",
+    },
+    {
+        eyebrow: "Exploration OS",
+        title: "从灵感到系统化行动",
+        description:
+            "面向超级个体的探索面板, 帮你把问题空间, 资源网络和下一步动作组织成清晰路径。",
+        accent: "from-emerald-300/30 to-cyan-400/20",
+    },
+];
+
+const metrics = [
+    ["10x", "探索吞吐"],
+    ["100%", "本地优先"],
+    ["24/7", "智能体协作"],
+];
+
+
+
+const workflow = [
+    [
+        "01",
+        "捕获信号",
+        "随手收集灵感, 文档, 链接和环境信号, 自动进入本地收件箱。",
+    ],
+    [
+        "02",
+        "构建上下文",
+        "将碎片整理成问题图谱, 关联你的项目, 笔记与工具状态。",
+    ],
+    [
+        "03",
+        "智能体分工",
+        "让多个智能体并行研究, 规划, 生成和复核, 你只做关键决策。",
+    ],
+    ["04", "验证沉淀", "把结论, 代码, 模板和经验沉淀为下一次探索的加速器。"],
+];
+
+const winoRoles = ["Researcher", "Professer", "Scientist"];
+const zinoRoles = ["Rustacean", "Developer"];
+const generationPrefix = "The next generation ";
+const cursorFrames = [
+    {
+        letter: "W",
+        brandSuffix: "ino, ",
+        productType: "IDE",
+        audience: winoRoles[0],
+    },
+    {
+        letter: "Z",
+        brandSuffix: "ino, ",
+        productType: "Web Framework",
+        audience: zinoRoles[0],
+    },
+];
+
+
+
+const glass =
+    "border border-(--panel-border) bg-[var(--panel-bg)] shadow-[0_30px_90px_var(--panel-shadow)] backdrop-blur-2xl";
+const buttonBase =
+    "inline-flex min-h-12 items-center justify-center rounded-full px-6 text-sm font-extrabold transition duration-200 hover:-translate-y-0.5 sm:text-base";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="zh-CN" class="scroll-smooth bg-(--page-bg) text-(--page-fg)">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content={Astro.generator} />
+        <script is:inline>
+            const themeMode = localStorage.getItem("theme-mode") || "system";
+            const systemPrefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)",
+            ).matches;
+            document.documentElement.dataset.theme =
+                themeMode === "dark" || (themeMode === "system" && systemPrefersDark)
+                    ? "dark"
+                    : "light";
+        </script>
+        <meta
+            name="description"
+            content="Cosmoduli 是面向未来超级个体的本地优先智能体工作空间, 用更高效, 更安全, 更系统的方式探索复杂世界。"
+        />
+        <title>Cosmoduli | 本地优先的智能体工作空间</title>
+    </head>
+    <body
+        class="min-w-80 overflow-x-hidden bg-(--page-bg) font-sans text-(--page-fg) antialiased transition-colors duration-300"
+    >
+        <main
+            class="relative isolate min-h-screen overflow-hidden px-[clamp(18px,4vw,64px)] py-6 pb-14"
+        >
+
+
+            <nav
+                class={`${glass} sticky top-5 z-10 mx-auto flex w-full max-w-295 items-center justify-between gap-3 rounded-full p-2.5`}
+                aria-label="主导航"
+            >
+                <a
+                    class="flex items-center gap-2.5 font-extrabold tracking-[-0.03em]"
+                    href="#top"
+                    aria-label="Cosmoduli 首页"
+                >
+                    <span
+                        class="grid size-9 place-items-center rounded-[14px] bg-linear-to-br from-cyan-200 via-violet-300 to-white text-[#06111a] shadow-[0_0_36px_rgba(130,247,255,0.45)] sm:size-10"
+                        >C</span
+                    >
+                    <span>Cosmoduli</span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <div class="hidden items-center gap-1 text-sm text-(--muted-fg) md:flex">
+                        <a
+                            class="rounded-full px-3 py-2 transition hover:bg-(--hover-bg) hover:text-(--page-fg) sm:px-4"
+                            href="#features">能力</a
+                        >
+                        <a
+                            class="rounded-full px-3 py-2 transition hover:bg-(--hover-bg) hover:text-(--page-fg) sm:px-4"
+                            href="#workflow">流程</a
+                        >
+                        <a
+                            class="rounded-full px-3 py-2 transition hover:bg-(--hover-bg) hover:text-(--page-fg) sm:px-4"
+                            href="#access">预约</a
+                        >
+                    </div>
+                    <div class="relative" data-theme-picker>
+                        <button
+                            class="grid size-10 place-items-center rounded-full border border-(--panel-border) bg-(--panel-strong) text-(--page-fg) transition hover:bg-(--hover-bg)"
+                            type="button"
+                            data-theme-trigger
+                            aria-label="选择主题模式"
+                            aria-expanded="false"
+                            aria-haspopup="menu"
+                        >
+                            <svg
+                                class="size-4"
+                                data-theme-current-icon="system"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8"></path>
+                                <path d="M12 16v4"></path>
+                            </svg>
+                            <svg
+                                class="hidden size-4"
+                                data-theme-current-icon="light"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2"></path>
+                                <path d="M12 20v2"></path>
+                                <path d="m4.93 4.93 1.41 1.41"></path>
+                                <path d="m17.66 17.66 1.41 1.41"></path>
+                                <path d="M2 12h2"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m6.34 17.66-1.41 1.41"></path>
+                                <path d="m19.07 4.93-1.41 1.41"></path>
+                            </svg>
+                            <svg
+                                class="hidden size-4"
+                                data-theme-current-icon="dark"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6 8.5 8.5 0 1 0 20.4 14.6Z"></path>
+                            </svg>
+                        </button>
+                        <div
+                            class="absolute right-0 top-12 z-20 grid gap-1 rounded-2xl border border-(--panel-border) bg-(--panel-bg) p-1 shadow-[0_18px_60px_var(--panel-shadow)] backdrop-blur-2xl"
+                            data-theme-menu
+                            role="menu"
+                            hidden
+                        >
+                            <button
+                                class="theme-choice grid size-10 place-items-center rounded-xl text-(--muted-fg) transition hover:bg-(--hover-bg) hover:text-(--page-fg)"
+                                type="button"
+                                data-theme-choice="system"
+                                aria-label="跟随系统"
+                                aria-pressed="true"
+                                role="menuitemradio"
+                            >
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                    <path d="M8 20h8"></path>
+                                    <path d="M12 16v4"></path>
+                                </svg>
+                            </button>
+                            <button
+                                class="theme-choice grid size-10 place-items-center rounded-xl text-(--muted-fg) transition hover:bg-(--hover-bg) hover:text-(--page-fg)"
+                                type="button"
+                                data-theme-choice="light"
+                                aria-label="太阳"
+                                aria-pressed="false"
+                                role="menuitemradio"
+                            >
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M12 2v2"></path>
+                                    <path d="M12 20v2"></path>
+                                    <path d="m4.93 4.93 1.41 1.41"></path>
+                                    <path d="m17.66 17.66 1.41 1.41"></path>
+                                    <path d="M2 12h2"></path>
+                                    <path d="M20 12h2"></path>
+                                    <path d="m6.34 17.66-1.41 1.41"></path>
+                                    <path d="m19.07 4.93-1.41 1.41"></path>
+                                </svg>
+                            </button>
+                            <button
+                                class="theme-choice grid size-10 place-items-center rounded-xl text-(--muted-fg) transition hover:bg-(--hover-bg) hover:text-(--page-fg)"
+                                type="button"
+                                data-theme-choice="dark"
+                                aria-label="月亮"
+                                aria-pressed="false"
+                                role="menuitemradio"
+                            >
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6 8.5 8.5 0 1 0 20.4 14.6Z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <section
+                id="top"
+                class="mx-auto flex min-h-[calc(100vh-92px)] w-full max-w-295 flex-col justify-center py-20 lg:py-24"
+            >
+                <div>
+                    <p
+                        class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-cyan-100 sm:text-sm"
+                    >
+                        <span
+                            class="size-2 rounded-full bg-cyan-200 shadow-[0_0_18px_#73f7ff]"
+                        ></span>
+                        Local-first Agentic Workspace
+                    </p>
+                    <h1
+                        class="max-w-205 text-[clamp(3rem,8vw,6rem)] font-black leading-[0.95] tracking-[-0.08em] text-(--page-fg)"
+                    >
+                        面向未来超级个体的高效探索平台
+                    </h1>
+                    <p
+                        class="mt-7 max-w-170 text-[clamp(1.05rem,2vw,1.3rem)] leading-9 text-(--muted-fg)"
+                    >
+                        Cosmoduli 将你的知识库,
+                        工具链和智能体编排在一个本地优先的工作空间里。
+                        让每一次好奇都能被捕获, 推演, 执行,
+                        最终沉淀为可复用的个人能力模块。
+                    </p>
+
+                    <div
+                        class={`${glass} mt-8 overflow-hidden rounded-[30px] bg-(--panel-strong) p-4 font-mono`}
+                    >
+                        <div
+                            class="flex items-center justify-between gap-3 border-b border-(--panel-border) pb-3 text-xs text-(--soft-fg)"
+                        >
+                            <span>triple-cursor.prompt</span>
+                            <span
+                                class="rounded-full bg-emerald-300/10 px-2.5 py-1 text-emerald-500"
+                            >
+                                逐字符编辑中
+                            </span>
+                        </div>
+                        <p
+                            class="mt-4 min-h-20 text-lg font-semibold leading-9 text-(--page-fg) sm:min-h-14 sm:text-xl lg:text-2xl"
+                            data-editor-phrase
+                            aria-live="polite"
+                            aria-label={`${cursorFrames[0].letter}${cursorFrames[0].brandSuffix}${generationPrefix}${cursorFrames[0].productType} for ${cursorFrames[0].audience}`}
+                        >
+                            <span data-editor-letter>{cursorFrames[0].letter}</span><span
+                                class="mx-1 inline-block h-6 w-0.5 translate-y-1 animate-cursor-breathe rounded-full bg-cyan-200 shadow-sm shadow-cyan-200/80"
+                                aria-hidden="true"
+                            ></span><span data-editor-brand-suffix>{cursorFrames[0].brandSuffix}</span><span>{generationPrefix}</span><span data-editor-product-type>{cursorFrames[0].productType}</span><span
+                                class="mx-1 inline-block h-6 w-0.5 translate-y-1 animate-cursor-breathe rounded-full bg-amber-200 shadow-sm shadow-amber-200/80"
+                                aria-hidden="true"
+                            ></span><span> for </span><span data-editor-audience>{cursorFrames[0].audience}</span><span
+                                class="mx-1 inline-block h-6 w-0.5 translate-y-1 animate-cursor-breathe rounded-full bg-violet-200 shadow-sm shadow-violet-200/80"
+                                aria-hidden="true"
+                            ></span>
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="cube-scene relative mx-auto mt-12 grid min-h-120 w-full max-w-125 place-items-center lg:min-h-150"
+                        aria-label="Zino 和 Wino 双层立方体"
+                    >
+
+                        <div class="cosmo-cube" aria-hidden="true">
+                            <div class="cube-face cube-face-front">
+                                <div class="grid h-full grid-rows-2 overflow-hidden rounded-[30px]">
+                                    <div
+                                        class="relative flex flex-col justify-between border-b border-(--panel-border) bg-cyan-300/12 p-6"
+                                    >
+                                        <span
+                                            class="text-xs font-extrabold uppercase tracking-[0.22em] text-cyan-100/70"
+                                        >
+                                            Layer 01
+                                        </span>
+                                        <div>
+                                            <strong
+                                                class="block text-5xl font-black tracking-[-0.08em] text-(--cube-fg)"
+                                            >
+                                                Zino
+                                            </strong>
+                                            <span
+                                                class="mt-2 block font-mono text-sm text-cyan-100/75"
+                                            >
+                                                Web Framework
+                                            </span>
+                                            <span
+                                                class="mt-4 block text-sm text-(--cube-muted)"
+                                            >
+                                                Rustacean | Developer
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="relative flex flex-col justify-between bg-violet-400/12 p-6"
+                                    >
+                                        <span
+                                            class="text-xs font-extrabold uppercase tracking-[0.22em] text-violet-100/70"
+                                        >
+                                            Layer 02
+                                        </span>
+                                        <div>
+                                            <strong
+                                                class="block text-5xl font-black tracking-[-0.08em] text-(--cube-fg)"
+                                            >
+                                                Wino
+                                            </strong>
+                                            <span
+                                                class="mt-2 block font-mono text-sm text-violet-100/75"
+                                            >
+                                                IDE
+                                            </span>
+                                            <span
+                                                class="mt-4 block text-sm text-(--cube-muted)"
+                                            >
+                                                Researcher | Professer | Scientist
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cube-face cube-face-back">
+                                <div class="cube-mirror-text grid h-full grid-rows-2 overflow-hidden rounded-[30px] opacity-55">
+                                    <div
+                                        class="relative flex flex-col justify-between border-b border-(--panel-border) bg-cyan-300/8 p-6"
+                                    >
+                                        <span
+                                            class="text-xs font-extrabold uppercase tracking-[0.22em] text-cyan-100/45"
+                                        >
+                                            Layer 01
+                                        </span>
+                                        <div>
+                                            <strong
+                                                class="block text-5xl font-black tracking-[-0.08em] text-(--cube-fg) opacity-70"
+                                            >
+                                                Zino
+                                            </strong>
+                                            <span
+                                                class="mt-2 block font-mono text-sm text-cyan-100/45"
+                                            >
+                                                Web Framework
+                                            </span>
+                                            <span
+                                                class="mt-4 block text-sm text-(--cube-muted)"
+                                            >
+                                                Rustacean | Developer
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="relative flex flex-col justify-between bg-violet-400/8 p-6"
+                                    >
+                                        <span
+                                            class="text-xs font-extrabold uppercase tracking-[0.22em] text-violet-100/45"
+                                        >
+                                            Layer 02
+                                        </span>
+                                        <div>
+                                            <strong
+                                                class="block text-5xl font-black tracking-[-0.08em] text-(--cube-fg) opacity-70"
+                                            >
+                                                Wino
+                                            </strong>
+                                            <span
+                                                class="mt-2 block font-mono text-sm text-violet-100/45"
+                                            >
+                                                IDE
+                                            </span>
+                                            <span
+                                                class="mt-4 block text-sm text-(--cube-muted)"
+                                            >
+                                                Researcher | Professer | Scientist
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cube-face cube-face-right"></div>
+                            <div class="cube-face cube-face-left"></div>
+                            <div class="cube-face cube-face-top"></div>
+                            <div class="cube-face cube-face-bottom"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-9 flex flex-wrap gap-3.5">
+                        <a
+                            class={`${buttonBase} bg-linear-to-br from-cyan-200 via-violet-200 to-white text-[#06111a] shadow-[0_18px_44px_rgba(130,247,255,0.28)]`}
+                            href="#access">加入早期访问</a
+                        >
+                        <a
+                            class={`${buttonBase} border border-(--panel-border) bg-(--panel-strong) text-(--page-fg) hover:border-cyan-300/50 hover:bg-(--hover-bg)`}
+                            href="#features">查看能力矩阵</a
+                        >
+                    </div>
+                    <div
+                        class="mt-11 flex flex-wrap gap-4"
+                        aria-label="平台指标"
+                    >
+                        {
+                            metrics.map(([value, label]) => (
+                                <div class="min-w-32 rounded-[22px] border border-(--panel-border) bg-(--panel-strong) px-4.5 py-4 backdrop-blur-lg">
+                                    <strong class="block text-3xl font-black tracking-tighter">
+                                        {value}
+                                    </strong>
+                                    <span class="mt-1 block text-sm text-(--muted-fg)">
+                                        {label}
+                                    </span>
+                                </div>
+                            ))
+                        }
+                    </div>
+                </div>
+
+            </section>
+
+            <section
+                id="features"
+                class="mx-auto w-full max-w-295 py-16 lg:py-24"
+            >
+                <div class="mx-auto max-w-3xl text-center">
+                    <p
+                        class="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-100"
+                    >
+                        Capability Matrix
+                    </p>
+                    <h2
+                        class="mt-3 text-[clamp(2rem,5vw,4rem)] font-black leading-tight tracking-[-0.06em]"
+                    >
+                        为超级个体设计的探索基础设施
+                    </h2>
+                    <span class="mt-4 block text-lg leading-8 text-(--muted-fg)"
+                        >不是另一个聊天框,
+                        而是一套能持续进化的个人智能操作系统。</span
+                    >
+                </div>
+                <div class="mt-10 grid gap-4 md:grid-cols-3">
+                    {
+                        features.map((feature) => (
+                            <article
+                                class={`${glass} group relative overflow-hidden rounded-[30px] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/35`}
+                            >
+                                <div
+                                    class={`absolute inset-x-0 top-0 h-32 bg-linear-to-b ${feature.accent} to-transparent opacity-80`}
+                                />
+                                <div class="relative">
+                                    <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-cyan-100">
+                                        {feature.eyebrow}
+                                    </p>
+                                    <h3 class="mt-16 text-2xl font-black tracking-[-0.04em]">
+                                        {feature.title}
+                                    </h3>
+                                    <span class="mt-4 block leading-7 text-(--muted-fg)">
+                                        {feature.description}
+                                    </span>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <section
+                id="workflow"
+                class="mx-auto w-full max-w-295 py-16 lg:py-24"
+            >
+                <div class="max-w-3xl">
+                    <p
+                        class="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-100"
+                    >
+                        Exploration Loop
+                    </p>
+                    <h2
+                        class="mt-3 text-[clamp(2rem,5vw,4rem)] font-black leading-tight tracking-[-0.06em]"
+                    >
+                        把模糊问题推进到可执行成果
+                    </h2>
+                </div>
+                <div
+                    class={`${glass} mt-10 grid gap-3 rounded-[34px] p-3 md:grid-cols-4`}
+                >
+                    {
+                        workflow.map(([index, title, description]) => (
+                            <div class="rounded-[26px] border border-(--panel-border) bg-(--panel-strong) p-5 transition hover:bg-(--hover-bg)">
+                                <span class="text-sm font-black text-cyan-100/80">
+                                    {index}
+                                </span>
+                                <h3 class="mt-8 text-2xl font-black tracking-[-0.04em]">
+                                    {title}
+                                </h3>
+                                <p class="mt-4 text-sm leading-7 text-(--muted-fg)">
+                                    {description}
+                                </p>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <section
+                id="access"
+                class={`${glass} mx-auto mt-16 flex w-full max-w-295 flex-col gap-8 rounded-[36px] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10`}
+            >
+                <div class="max-w-3xl">
+                    <p
+                        class="text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-100"
+                    >
+                        Private Alpha
+                    </p>
+                    <h2
+                        class="mt-3 text-[clamp(2rem,5vw,4rem)] font-black leading-tight tracking-[-0.06em]"
+                    >
+                        准备好拥有你的本地智能体飞船了吗?
+                    </h2>
+                    <span
+                        class="mt-4 block text-lg leading-8 text-(--muted-fg)"
+                    >
+                        Cosmoduli 正在构建早期版本。面向创作者, 独立开发者,
+                        研究者和所有想成为未来超级个体的人。
+                    </span>
+                </div>
+                <a
+                    class={`${buttonBase} shrink-0 bg-linear-to-br from-cyan-200 via-violet-200 to-white text-[#06111a] shadow-[0_18px_44px_rgba(130,247,255,0.28)]`}
+                    href="mailto:hello@cosmoduli.local?subject=Join%20Cosmoduli%20Alpha"
+                >
+                    申请体验
+                </a>
+            </section>
+        </main>
+
+        <script>
+            const themePicker = document.querySelector<HTMLElement>(
+                "[data-theme-picker]",
+            );
+            const themeTrigger = document.querySelector<HTMLButtonElement>(
+                "[data-theme-trigger]",
+            );
+            const themeMenu = document.querySelector<HTMLElement>(
+                "[data-theme-menu]",
+            );
+            const themeButtons = document.querySelectorAll<HTMLButtonElement>(
+                "[data-theme-choice]",
+            );
+            const themeIcons = document.querySelectorAll<SVGElement>(
+                "[data-theme-current-icon]",
+            );
+            const systemThemeQuery = window.matchMedia(
+                "(prefers-color-scheme: dark)",
+            );
+            const normalizeThemeMode = (mode: string | null) =>
+                mode === "light" || mode === "dark" || mode === "system"
+                    ? mode
+                    : "system";
+            const resolveThemeMode = (mode: string) =>
+                mode === "system" ? (systemThemeQuery.matches ? "dark" : "light") : mode;
+            const closeThemeMenu = () => {
+                if (!themeMenu || !themeTrigger) return;
+
+                themeMenu.hidden = true;
+                themeTrigger.setAttribute("aria-expanded", "false");
+            };
+            let currentThemeMode = normalizeThemeMode(
+                localStorage.getItem("theme-mode"),
+            );
+            const applyThemeMode = (mode: string) => {
+                const normalizedMode = normalizeThemeMode(mode);
+                currentThemeMode = normalizedMode;
+                document.documentElement.dataset.theme = resolveThemeMode(normalizedMode);
+                localStorage.setItem("theme-mode", normalizedMode);
+
+                themeButtons.forEach((button) => {
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(button.dataset.themeChoice === normalizedMode),
+                    );
+                });
+                themeIcons.forEach((icon) => {
+                    icon.classList.toggle(
+                        "hidden",
+                        icon.dataset.themeCurrentIcon !== normalizedMode,
+                    );
+                });
+            };
+
+            applyThemeMode(currentThemeMode);
+            themeTrigger?.addEventListener("click", () => {
+                if (!themeMenu || !themeTrigger) return;
+
+                const isOpen = !themeMenu.hidden;
+                themeMenu.hidden = isOpen;
+                themeTrigger.setAttribute("aria-expanded", String(!isOpen));
+            });
+            themeButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    applyThemeMode(button.dataset.themeChoice || "system");
+                    closeThemeMenu();
+                });
+            });
+            document.addEventListener("click", (event) => {
+                if (
+                    themePicker &&
+                    event.target instanceof Node &&
+                    !themePicker.contains(event.target)
+                ) {
+                    closeThemeMenu();
+                }
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    closeThemeMenu();
+                }
+            });
+            systemThemeQuery.addEventListener("change", () => {
+                if (currentThemeMode === "system") {
+                    applyThemeMode("system");
+                }
+            });
+
+            const winoRoles = ["Researcher", "Professer", "Scientist"];
+            const zinoRoles = ["Rustacean", "Developer"];
+            const generationPrefix = "The next generation ";
+            const getZinoFrame = (role: string) => ({
+                letter: "Z",
+                brandSuffix: "ino, ",
+                productType: "Web Framework",
+                audience: role,
+            });
+            const getWinoFrame = (role: string) => ({
+                letter: "W",
+                brandSuffix: "ino, ",
+                productType: "IDE",
+                audience: role,
+            });
+
+            const sleep = (duration: number) =>
+                new Promise((resolve) => window.setTimeout(resolve, duration));
+
+            const replaceText = async (
+                element: HTMLElement,
+                nextText: string,
+                delay = 34,
+            ) => {
+                while (element.textContent) {
+                    element.textContent = element.textContent.slice(0, -1);
+                    await sleep(delay);
+                }
+
+                for (const char of nextText) {
+                    element.textContent += char;
+                    await sleep(delay);
+                }
+            };
+
+            const phrase = document.querySelector<HTMLElement>(
+                "[data-editor-phrase]",
+            );
+            const letter = document.querySelector<HTMLElement>(
+                "[data-editor-letter]",
+            );
+            const brandSuffix = document.querySelector<HTMLElement>(
+                "[data-editor-brand-suffix]",
+            );
+            const productType = document.querySelector<HTMLElement>(
+                "[data-editor-product-type]",
+            );
+            const audience = document.querySelector<HTMLElement>(
+                "[data-editor-audience]",
+            );
+
+            if (phrase && letter && brandSuffix && productType && audience) {
+                const renderFrame = async (next: ReturnType<typeof getWinoFrame>) => {
+                    const brandChanged =
+                        letter.textContent !== next.letter ||
+                        brandSuffix.textContent !== next.brandSuffix ||
+                        productType.textContent !== next.productType;
+
+                    if (brandChanged) {
+                        letter.textContent = "";
+                        await sleep(120);
+                        letter.textContent = next.letter;
+
+                        await Promise.all([
+                            replaceText(brandSuffix, next.brandSuffix),
+                            replaceText(productType, next.productType),
+                            replaceText(audience, next.audience),
+                        ]);
+                    } else {
+                        await replaceText(audience, next.audience);
+                    }
+
+                    phrase.setAttribute(
+                        "aria-label",
+                        `${next.letter}${next.brandSuffix}${generationPrefix}${next.productType} for ${next.audience}`,
+                    );
+                };
+
+                const animate = async () => {
+                    while (true) {
+                        for (const role of winoRoles.slice(1)) {
+                            await renderFrame(getWinoFrame(role));
+                            await sleep(2000);
+                        }
+
+                        for (const role of zinoRoles) {
+                            await renderFrame(getZinoFrame(role));
+                            await sleep(2000);
+                        }
+
+                        await renderFrame(getWinoFrame(winoRoles[0]));
+                        await sleep(2000);
+                    }
+                };
+
+                window.setTimeout(() => {
+                    void animate();
+                }, 900);
+            }
+        </script>
+    </body>
 </html>
